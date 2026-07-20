@@ -1,9 +1,9 @@
-# 📈 Demand Forecasting — baselines vs ML, backtested honestly
+# 📈 Demand Forecasting: baselines vs ML, backtested honestly
 
 > A productionized demand-forecasting system: multiple model classes (naive baselines →
 > Holt-Winters → LightGBM), a **rolling-origin (time-series) backtest** that scores every
 > model on **MAPE / sMAPE / MAE / RMSE** across folds and SKUs, and a deployed **forecast
-> API** with prediction intervals. Self-contained (synthetic multi-SKU data) — runs offline.
+> API** with prediction intervals. Self-contained (synthetic multi-SKU data), runs offline.
 
 Forecasting is a *distinct business problem* teams hire for, and the thing that separates a
 real forecaster from a notebook is **honest evaluation**: never test on the past, always
@@ -15,7 +15,7 @@ fit-then-forecast forward, and always beat the naive baseline before claiming an
 
 | Model | What it is |
 |---|---|
-| `naive` | repeat the last value — the bar everything must clear |
+| `naive` | repeat the last value, the bar everything must clear |
 | `seasonal_naive` | repeat last week's pattern (weekly seasonality) |
 | `moving_avg` | mean of the last 7 days |
 | `holt_winters` | additive level + trend + seasonal, **implemented from scratch** |
@@ -26,7 +26,7 @@ fit-then-forecast forward, and always beat the naive baseline before claiming an
 ## Rolling-origin backtest
 
 At each of N cutoffs near the end of every series, fit on the history *up to* the cutoff and
-forecast the next `horizon` days — then compare to actuals. This is the only valid way to
+forecast the next `horizon` days, then compare to actuals. This is the only valid way to
 estimate forward error (no leakage from the future).
 
 ```
@@ -42,14 +42,14 @@ naive            19.85%   17.83%    24.94    30.49
 ```
 
 The headline: **Holt-Winters and LightGBM roughly halve the naive baseline's error**
-(MAPE 9.2% vs 19.9%) — and the backtest *proves* it on held-out future windows, with the
+(MAPE 9.2% vs 19.9%), and the backtest *proves* it on held-out future windows, with the
 gap measured, not assumed.
 
 ---
 
 ## Quickstart
 
-> Uses the conda **`personal`** env (per environment conventions — never `base`).
+> Uses the conda **`personal`** env (per environment conventions, never `base`).
 
 ```bash
 PY=~/miniconda3/envs/personal/bin/python
