@@ -11,6 +11,13 @@ fit-then-forecast forward, and always beat the naive baseline before claiming an
 
 ---
 
+
+## Architecture
+
+![architecture](docs/assets/architecture.png)
+
+*Interactive/exportable version: [`docs/assets/architecture.html`](docs/assets/architecture.html).*
+
 ## Models
 
 | Model | What it is |
