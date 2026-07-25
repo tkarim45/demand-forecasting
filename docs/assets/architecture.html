@@ -185,70 +185,89 @@
     <div class="header"><div class="header-row"><div class="pulse-dot"></div>
       <h1>Demand Forecasting — Architecture</h1>
       <div class="toolbar"><div class="toolbar-actions"><button onclick="copyAsImage(this)">📋 Copy</button><button onclick="downloadPNG(this)">🖼️ PNG</button><button onclick="downloadPDF(this)">📄 PDF</button></div><button class="toolbar-toggle" onclick="this.parentElement.classList.toggle('expanded')">⋯</button></div>
-    </div><p class="subtitle">Productionized time-series forecasting: naive/seasonal/Holt-Winters/LightGBM, rolling-origin backtest, deployed forecast API with prediction intervals.</p></div>
-    <div class="diagram-container"><svg viewBox="0 0 1280 600">
+    </div><p class="subtitle">Baselines, from-scratch Holt-Winters and a recursive LightGBM forecaster, scored by a rolling-origin backtest that never lets a model see its own future.</p></div>
+    <div class="diagram-container"><svg viewBox="0 0 1330 720">
 <defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/></marker><marker id="loop" markerWidth="11" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 11 4, 0 8" fill="#22d3ee"/></marker><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern></defs>
-<rect width="1280" height="600" fill="url(#grid)"/>
-<rect x="24" y="150" width="540" height="300" rx="12" fill="rgba(52,211,153,0.04)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
-<text x="38" y="168" fill="#34d399" font-size="10" font-weight="600">① MODEL  ·  baselines → ML</text>
-<rect x="580" y="150" width="676" height="300" rx="12" fill="rgba(251,113,133,0.04)" stroke="#fb7185" stroke-width="1" stroke-dasharray="8,4"/>
-<text x="594" y="168" fill="#fb7185" font-size="10" font-weight="600">② BACKTEST → SERVE</text>
-<line x1="215" y1="259" x2="250" y2="259" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<path d="M 172 228 C 211 228, 211 126, 250 126" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<path d="M 172 290 C 211 290, 211 391, 250 391" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="420" y1="259" x2="455" y2="259" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="625" y1="259" x2="660" y2="259" stroke="#fb7185" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="642" y="254" fill="#94a3b8" font-size="8.5" text-anchor="middle">best model</text>
-<line x1="745" y1="228" x2="745" y2="157" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="830" y1="259" x2="867" y2="259" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<rect x="45" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="45" y="228" width="170" height="62" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="130" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">History</text>
-<text x="130" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">time series</text>
-<rect x="250" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="95" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="335" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Naive / Seasonal</text>
-<text x="335" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">baselines</text>
-<rect x="250" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="228" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="335" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Holt-Winters</text>
-<text x="335" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">from scratch</text>
-<rect x="250" y="360" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="360" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="335" y="380" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">LightGBM</text>
-<text x="335" y="396" fill="#94a3b8" font-size="9" text-anchor="middle">ML</text>
-<rect x="455" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="455" y="228" width="170" height="62" rx="7" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
-<text x="540" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Rolling-origin Backtest</text>
-<text x="540" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">MAPE/sMAPE/MAE/RMSE</text>
-<rect x="660" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="660" y="228" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="745" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Forecast API</text>
-<text x="745" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">FastAPI</text>
-<rect x="660" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="660" y="95" width="170" height="62" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
-<text x="745" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Prediction Intervals</text>
-<text x="745" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">uncertainty</text>
-<rect x="867" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="867" y="228" width="170" height="62" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-<text x="952" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Report</text>
-<text x="952" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">ML ~2.2× naive</text>
-<text x="40" y="572" fill="#fff" font-size="10" font-weight="600">Legend</text>
-<rect x="106" y="563" width="15" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
-<text x="126" y="572" fill="#94a3b8" font-size="8.5">Frontend/UI</text>
-<rect x="223" y="563" width="15" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
-<text x="243" y="572" fill="#94a3b8" font-size="8.5">Backend</text>
-<rect x="312" y="563" width="15" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
-<text x="332" y="572" fill="#94a3b8" font-size="8.5">Data/Index</text>
-<rect x="422" y="563" width="15" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
-<text x="442" y="572" fill="#94a3b8" font-size="8.5">Model/Cloud</text>
-<rect x="539" y="563" width="15" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
-<text x="559" y="572" fill="#94a3b8" font-size="8.5">Safety/Gate</text>
-<rect x="656" y="563" width="15" height="10" rx="2" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1"/>
-<text x="676" y="572" fill="#94a3b8" font-size="8.5">Pipeline</text>
+<rect width="1330" height="720" fill="url(#grid)"/>
+<rect x="79" y="59" width="1172" height="158" rx="12" fill="rgba(52,211,153,0.04)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="93" y="78" fill="#34d399" font-size="10" font-weight="600">① FIT FORWARD ONLY · never test on the past</text>
+<rect x="289" y="289" width="842" height="158" rx="12" fill="rgba(251,191,36,0.04)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="303" y="308" fill="#fbbf24" font-size="10" font-weight="600">② MODEL ZOO</text>
+<rect x="599" y="499" width="652" height="158" rx="12" fill="rgba(34,211,238,0.04)" stroke="#22d3ee" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="613" y="518" fill="#22d3ee" font-size="10" font-weight="600">③ RANK, THEN SERVE</text>
+<line x1="255" y1="150" x2="445" y2="150" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="350" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">daily demand</text>
+<line x1="595" y1="150" x2="764" y2="150" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="680" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">fit + forecast</text>
+<line x1="936" y1="150" x2="1075" y2="150" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1006" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">each fold</text>
+<line x1="482" y1="184" x2="390" y2="339" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<line x1="520" y1="184" x2="710" y2="339" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<line x1="558" y1="184" x2="1030" y2="339" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<line x1="1150" y1="191" x2="1150" y2="549" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1173" y="373" fill="#cbd5e1" font-size="8.5" text-anchor="middle">rank</text>
+<line x1="1075" y1="590" x2="775" y2="590" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="925" y="583" fill="#cbd5e1" font-size="8.5" text-anchor="middle">best model</text>
+<rect x="105" y="109" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="105" y="109" width="150" height="82" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="180" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">data.py</text>
+<text x="180" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">synthetic multi-SKU</text>
+<text x="180" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">trend+season+promo</text>
+<rect x="445" y="116" width="151" height="67" rx="7" fill="#0f172a"/>
+<rect x="445" y="116" width="151" height="67" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="520" y="138" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">models.py</text>
+<text x="520" y="156" fill="#94a3b8" font-size="9.0" text-anchor="middle">one forecast interface</text>
+<rect x="764" y="109" width="172" height="82" rx="7" fill="#0f172a"/>
+<rect x="764" y="109" width="172" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="850" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">backtest.py</text>
+<text x="850" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">rolling-origin folds</text>
+<text x="850" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">fit ≤ cutoff, forecast fwd</text>
+<rect x="1075" y="109" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="1075" y="109" width="150" height="82" rx="7" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="1150" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">metrics.py</text>
+<text x="1150" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">MAPE · sMAPE</text>
+<text x="1150" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">MAE · RMSE</text>
+<rect x="315" y="339" width="151" height="82" rx="7" fill="#0f172a"/>
+<rect x="315" y="339" width="151" height="82" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="390" y="361" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Baselines</text>
+<text x="390" y="379" fill="#94a3b8" font-size="9.0" text-anchor="middle">naive · seasonal_naive</text>
+<text x="390" y="394" fill="#94a3b8" font-size="9.0" text-anchor="middle">moving_avg</text>
+<rect x="635" y="339" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="635" y="339" width="150" height="82" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="710" y="361" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">holt_winters</text>
+<text x="710" y="379" fill="#94a3b8" font-size="9.0" text-anchor="middle">from scratch</text>
+<text x="710" y="394" fill="#94a3b8" font-size="9.0" text-anchor="middle">level+trend+season</text>
+<rect x="955" y="339" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="955" y="339" width="150" height="82" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="1030" y="361" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">lightgbm</text>
+<text x="1030" y="379" fill="#94a3b8" font-size="9.0" text-anchor="middle">lag/rolling/calendar</text>
+<text x="1030" y="394" fill="#94a3b8" font-size="9.0" text-anchor="middle">recursive multi-step</text>
+<rect x="625" y="549" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="625" y="549" width="150" height="82" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="700" y="571" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">FastAPI</text>
+<text x="700" y="589" fill="#94a3b8" font-size="9.0" text-anchor="middle">/series · /forecast</text>
+<text x="700" y="604" fill="#94a3b8" font-size="9.0" text-anchor="middle">point + 95% interval</text>
+<rect x="1075" y="549" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="1075" y="549" width="150" height="82" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="1150" y="571" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Leaderboard</text>
+<text x="1150" y="589" fill="#94a3b8" font-size="9.0" text-anchor="middle">HW 9.18% · LGBM 9.25%</text>
+<text x="1150" y="604" fill="#94a3b8" font-size="9.0" text-anchor="middle">naive 19.85% MAPE</text>
+<text x="40" y="692" fill="#fff" font-size="10" font-weight="600">Legend</text>
+<rect x="106" y="683" width="15" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
+<text x="126" y="692" fill="#94a3b8" font-size="8.5">Frontend/UI</text>
+<rect x="210.1" y="683" width="15" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="230.1" y="692" fill="#94a3b8" font-size="8.5">Backend</text>
+<rect x="293.79999999999995" y="683" width="15" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
+<text x="313.79999999999995" y="692" fill="#94a3b8" font-size="8.5">Data/Index</text>
+<rect x="392.79999999999995" y="683" width="15" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
+<text x="412.79999999999995" y="692" fill="#94a3b8" font-size="8.5">Model/Cloud</text>
+<rect x="496.9" y="683" width="15" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
+<text x="516.9" y="692" fill="#94a3b8" font-size="8.5">Eval/Gate</text>
+<rect x="590.8" y="683" width="15" height="10" rx="2" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1"/>
+<text x="610.8" y="692" fill="#94a3b8" font-size="8.5">External</text>
 </svg></div>
-    <div class="cards"><div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>Model</h3></div><ul><li>• naive + seasonal baselines</li><li>• from-scratch Holt-Winters</li><li>• LightGBM for the ML arm</li></ul></div><div class="card"><div class="card-header"><div class="card-dot rose"></div><h3>Backtest</h3></div><ul><li>• rolling-origin (walk-forward) backtest</li><li>• MAPE / sMAPE / MAE / RMSE</li><li>• ML ~2.2× better than naive</li></ul></div><div class="card"><div class="card-header"><div class="card-dot cyan"></div><h3>Serve</h3></div><ul><li>• deployed forecast API (FastAPI)</li><li>• forecasts ship with prediction intervals</li><li>• horizon forecasts on demand</li></ul></div></div>
-    <p class="footer">demand-forecasting · LightGBM · from-scratch Holt-Winters · FastAPI</p>
+    <div class="cards"><div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>Honest evaluation is the whole point</h3></div><ul><li>• at N cutoffs per series, fit on history UP TO the cutoff only</li><li>• then forecast the next `horizon` days and compare to actuals</li><li>• the only valid way to estimate forward error — no leakage</li><li>• MAPE · sMAPE · MAE · RMSE, zero-safe, across folds and SKUs</li></ul></div><div class="card"><div class="card-header"><div class="card-dot amber"></div><h3>Five model classes, one interface</h3></div><ul><li>• naive (the bar everything must clear) · seasonal_naive · moving_avg</li><li>• holt_winters: additive level + trend + seasonal, written from scratch</li><li>• lightgbm: lag/rolling/calendar features, recursive multi-step</li><li>• swapping a model is a string, so the leaderboard is apples-to-apples</li></ul></div><div class="card"><div class="card-header"><div class="card-dot cyan"></div><h3>What the backtest actually showed</h3></div><ul><li>• holt_winters 9.18% MAPE · lightgbm 9.25% · naive 19.85%</li><li>• so the good models roughly HALVE the naive baseline's error</li><li>• and a hand-rolled classical method edged out the gradient booster</li><li>• deployed: POST /forecast returns dated points + a 95% interval</li></ul></div></div>
+    <p class="footer">demand-forecasting · LightGBM · from-scratch Holt-Winters · rolling-origin backtest · FastAPI</p>
   </div>
 <script>
     async function copyAsImage(btn) {
